@@ -20,34 +20,34 @@
     "nav.docs": "Dokumentation",
 
     "hero.title": "Firmenkredite, <em>einfach</em> und <em>transparent</em>.",
-    "hero.lead": "Ein Profil, mehrere Angebote. Vergleichen und das beste wählen.",
+    "hero.lead": "Ein Profil, mehrere Angebote. Vergleichen Sie und wählen Sie das beste.",
     "hero.cta": "Mehr erfahren",
 
     "how.title": "In vier Schritten zum besten Angebot",
     "how.s1": "Verbinden", "how.s1d": "Ihre Buchhaltung",
-    "how.s2": "Profil", "how.s2d": "ein Standardprofil",
+    "how.s2": "Profil", "how.s2d": "einheitlich und vergleichbar",
     "how.s3": "Angebote", "how.s3d": "Kreditgeber reichen Angebote ein",
     "how.s4": "Wählen", "how.s4d": "das beste Angebot",
     "how.c1": "Kostenlose Registrierung",
     "how.c2": "CHF 190 einmalig, für die Identitätsprüfung (KYC)",
-    "how.c3": "Kreditgeber prüfen und zahlen aus, wir vermitteln nur",
+    "how.c3": "Kreditgeber prüfen und zahlen aus, wir stellen nur den Kontakt her",
 
     "why.title": "Nie mehr bei jeder Bank alles neu erklären",
     "why.old": "Der übliche Weg",
     "why.o1": "Von Bank zu Bank gehen",
     "why.o2": "Immer wieder alles erklären",
-    "why.o3": "Kein Gefühl für einen fairen Zins",
+    "why.o3": "Keine Ahnung, welcher Zins fair ist",
     "why.o4": "Wochenlanges Hin und Her",
     "why.new": "Mit",
     "why.n1": "Zahlen nur einmal erfassen",
     "why.n2": "Kreditgeber reichen Angebote ein",
     "why.n3": "Vergleichen und das beste Angebot wählen",
-    "why.t1": "Kein Lowball-Angebot", "why.t1d": "Mehrere Angebote statt nur eines.",
-    "why.t2": "Datenschutz zuerst", "why.t2d": "Sie entscheiden, wer Ihre Daten sieht.",
+    "why.t1": "Nie unter Wert", "why.t1d": "Mehrere Angebote statt nur eines.",
+    "why.t2": "Ihre Daten, Ihre Wahl", "why.t2d": "Sie entscheiden, wer Ihre Daten sieht.",
     "why.t3": "Schweizer Datenschutz", "why.t3d": "Ihre Daten bleiben in der Schweiz.",
     "why.t4": "Volle Transparenz", "why.t4d": "Vergleich nach Gesamtkosten, alle Gebühren inklusive.",
     "why.t5": "Neutrales Ranking", "why.t5d": "Gebühren ändern nie die Reihenfolge.",
-    "why.t6": "Keine versteckten Kosten", "why.t6d": "Kostenlos dabei, CHF 190 einmalig.",
+    "why.t6": "Keine versteckten Kosten", "why.t6d": "Registrierung kostenlos, CHF 190 einmalig.",
 
     "team.title": "Die Menschen hinter Archia",
     "team.sub": "FinTech Certificate Programme, Universität St. Gallen (HSG)",
@@ -77,55 +77,43 @@
     /* documentation page */
     "d.back": "Zurück zur Startseite",
     "d.home": "Startseite",
-    "d.nav.status": "Status",
-    "d.nav.journey": "Kreditablauf",
     "d.nav.arch": "Architektur",
     "d.nav.ui": "UI und UX",
     "d.nav.lib": "Alle Dokumente",
-    "d.st.title": "Wo wir stehen",
-    "d.st1": "Läuft lokal", "d.st1a": "8 Services", "d.st1b": "Ganzer Kreditablauf", "d.st1c": "Web-App, 4 Rollen",
-    "d.st2": "Simuliert", "d.st2a": "Handelsregister", "d.st2b": "Datenquellen ausser bexio", "d.st2c": "Marktsimulation",
-    "d.st3": "Noch nicht getestet", "d.st3a": "bexio live", "d.st3b": "Zahlung, ID-Prüfung",
-    "d.st4": "Vor echten Daten", "d.st4a": "KI-Datenvertrag", "d.st4b": "Prüfung der Hosting-Region",
-    "d.jr.title": "Von den Daten zur Auszahlung",
-    "d.j1": "Verbinden", "d.j2": "Bewerten", "d.j3": "Anfragen", "d.j4": "Angebote", "d.j5": "Freischalten", "d.j6": "Auszahlung",
-    "d.j7": "14 Tage", "d.j7d": "um Probleme zu melden",
-    "d.who1": "Unternehmen: Schritte 1 bis 5", "d.who2": "Kreditgeber: Angebot und Auszahlung",
     "d.ar.title": "Acht Services, eine Web-App",
     "d.s1": "Konten, Rollen", "d.s2": "Importe", "d.s3": "Bewertung", "d.s4": "Matching, Angebote", "d.s5": "Gebühren, Zahlung",
-    "d.s6": "KI-Assistent", "d.s7": "Hinweise", "d.s8": "fälschungssicheres Protokoll",
+    "d.s6": "KI-Assistent", "d.s7": "Benachrichtigungen", "d.s8": "manipulationssicheres Protokoll",
     "docs.broker": "Message Broker",
     "docs.key": "Tauscht Ereignisse über den Broker aus",
     "d.props": "Eingebaute Sicherungen",
-    "d.p1": "Datenbank pro Service", "d.p2": "Row-Level-Security", "d.p3": "Outbox und Inbox", "d.p4": "Exakte Dezimalzahlen", "d.p5": "Verträge in der CI geprüft",
+    "d.p1": "Datenbank pro Service", "d.p2": "Row-Level-Security", "d.p3": "Outbox und Inbox", "d.p4": "Exakte Dezimalzahlen", "d.p5": "API-Verträge in der CI geprüft",
     "d.stack": "Tech-Stack",
     "d.ui.title": "Wie die App aussieht und warum",
-    "d.brand": "Marke", "d.titles": "Titel", "d.body": "Fliesstext",
+    "d.brand": "Marke", "d.c1": "Primärfarbe", "d.c2": "Bogen", "d.c3": "Dunkel", "d.c4": "Hell", "d.c5": "Neutral", "d.titles": "Titel", "d.body": "Fliesstext",
     "d.ux": "UX-Prinzipien (Don Norman)", "d.screens": "Screens",
-    "d.pr1": "Sichtbarkeit", "d.pr1d": "Sie sehen immer, wo Sie sind: Schritt 2 von 3, ein Fortschrittsbalken, Zurück oben.",
+    "d.pr1": "Sichtbarkeit", "d.pr1d": "Sie sehen immer, wo Sie sind: Schritt 2 von 3, ein Fortschrittsbalken und oben ein Zurück-Button.",
     "d.pr2": "Feedback", "d.pr2d": "Auswahlen erhalten ein Häkchen, Buttons zeigen einen Spinner, Speichern wird bestätigt.",
-    "d.pr3": "Einschränkungen", "d.pr3d": "Weiter bleibt aus, bis ein Schritt gültig ist. Beträge formatieren sich selbst.",
-    "d.pr4": "Mapping", "d.pr4d": "Zurück links, Weiter rechts, in jedem Schritt.",
+    "d.pr3": "Einschränkungen", "d.pr3d": "«Weiter» bleibt deaktiviert, bis ein Schritt vollständig ist. Beträge formatieren sich selbst.",
+    "d.pr4": "Mapping", "d.pr4d": "«Zurück» links, «Weiter» rechts, in jedem Schritt.",
     "d.pr5": "Konsistenz", "d.pr5d": "Eine Karte, ein Header, dieselben Buttons in jedem Ablauf.",
-    "d.pr6": "Affordanz", "d.pr6d": "Links sind unterstrichen, Karten heben sich beim Überfahren, die Ablagezone ist gestrichelt.",
-    "d.pr7": "Fehlervermeidung", "d.pr7d": "Handelsregister-Suche statt Tippen, Prüfung beim Eingeben, Speichern und beenden.",
+    "d.pr6": "Affordanz", "d.pr6d": "Links sind unterstrichen, Karten heben sich unter der Maus an, die Ablagezone ist gestrichelt.",
+    "d.pr7": "Fehlervermeidung", "d.pr7d": "Suche im Handelsregister statt Abtippen, Prüfung schon bei der Eingabe, «Speichern und beenden».",
     "d.pr8": "Wiedererkennen statt Erinnern", "d.pr8d": "Ein paar Buchstaben tippen, das Unternehmen aus der Liste wählen.",
     "d.pr9": "Mentales Modell", "d.pr9d": "Die Screens folgen der echten Arbeitsreihenfolge: Unternehmen, Login, Betrag, Zahlen, Senden.",
     "d.ui.sub": "Demodaten. Zum Vergrössern auf einen Screen klicken.",
-    "d.ui1": "Startseite", "d.ui2": "Unternehmen finden", "d.ui3": "Kreditanfrage", "d.ui4": "Übersicht Unternehmen", "d.ui5": "Angebote im Vergleich",
+    "d.ui1": "Startseite", "d.ui2": "Unternehmen finden", "d.ui3": "Kreditanfrage", "d.ui4": "Unternehmensübersicht", "d.ui5": "Angebote im Vergleich",
     "d.lib.title": "Alles auf GitHub",
     "docs.en": "Alle Dokumente sind auf Englisch.",
     "docs.g1": "Überblick und Design",
     "docs.g2": "Architektursichten",
     "docs.g3": "Architekturentscheidungen (ADR)",
-    "docs.g4": "Lokal ausführen",
     "docs.repo": "Auf GitHub ansehen",
 
     "pp.body": `<p><b>Wer wir sind.</b> Archia ist ein Studierendenprojekt des FinTech Certificate Programme der Universität St. Gallen (HSG) und in Entwicklung. Sie erreichen uns über das Kontaktformular auf dieser Website.</p>
-<p><b>Was wir erheben.</b> Nur was Sie uns senden: Ihre E-Mail-Adresse, wenn Sie abonnieren, und Name, E-Mail und Nachricht, wenn Sie uns schreiben. Wir nutzen das nur für Neuigkeiten oder Antworten. Wir verkaufen nichts.</p>
+<p><b>Was wir erheben.</b> Nur was Sie uns senden: Ihre E-Mail-Adresse, wenn Sie abonnieren, und Name, E-Mail und Nachricht, wenn Sie uns schreiben. Wir nutzen diese Angaben nur für Neuigkeiten oder Antworten und verkaufen sie nie.</p>
 <p><b>Wie Formulare gesendet werden.</b> Kontaktformular und Newsletter-Anmeldung werden über FormSubmit (formsubmit.co) in unser Postfach weitergeleitet; FormSubmit verarbeitet die Daten nur dafür.</p>
-<p><b>Ihre Rechte.</b> Jederzeit abbestellbar. Nach dem Schweizer Datenschutzgesetz (revDSG) können Sie Auskunft, Berichtigung oder Löschung verlangen.</p>
-<p><b>Hosting.</b> Diese Website läuft auf GitHub Pages; GitHub kann technische Daten wie Ihre IP-Adresse protokollieren. Das Hintergrundfoto lädt von Unsplash, das Ihre IP-Adresse erhält. Die Schriften kommen von dieser Website.</p>
+<p><b>Ihre Rechte.</b> Jederzeit abbestellbar. Nach dem Schweizer Datenschutzgesetz (DSG) können Sie Auskunft, Berichtigung oder Löschung verlangen.</p>
+<p><b>Hosting.</b> Diese Website läuft auf GitHub Pages; GitHub kann technische Daten wie Ihre IP-Adresse protokollieren. Das Hintergrundfoto wird von Unsplash geladen, das dabei Ihre IP-Adresse erhält. Die Schriften werden von dieser Website geladen.</p>
 <p><b>Kein Tracking.</b> Keine Cookies, keine Analyse. Ihre Sprachwahl bleibt nur in Ihrem Browser.</p>
 <p class="muted">Stand: Dezember 2026</p>`,
   };
@@ -139,6 +127,7 @@
     "nl.fail": "That didn't work. Please try again.",
   };
   const ATTR = { en: { menu: "Menu", close: "Close", lang: "Language" }, de: { menu: "Menü", close: "Schliessen", lang: "Sprache" } };
+  /* aria-label, placeholder and alt texts: data-i18n-attr="attribute|English|German" */
   const isDocs = document.body.classList.contains("docs");
   const TITLE = isDocs
     ? { en: "Documentation · Archia", de: "Dokumentation · Archia" }
@@ -155,6 +144,12 @@
       const k = el.dataset.i18n;
       if (!en.has(el)) en.set(el, el.innerHTML.trim() || EN_EXTRA[k] || "");
       el.innerHTML = lang === "de" && DE[k] != null ? DE[k] : en.get(el);
+    });
+    document.querySelectorAll("[data-i18n-attr]").forEach((el) => {
+      el.dataset.i18nAttr.split(";").forEach((spec) => {
+        const [attr, enText, deText] = spec.split("|");
+        el.setAttribute(attr, lang === "de" ? deText : enText);
+      });
     });
     document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
     document.querySelector(".menu-btn")?.setAttribute("aria-label", ATTR[lang].menu);

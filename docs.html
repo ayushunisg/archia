@@ -9,7 +9,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body class="docs">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -39,8 +39,8 @@
 
 <header class="bar solid" id="top">
   <div class="bar-in">
-    <a href="index.html" class="wordmark" aria-label="Archia, home"><svg class="arc" viewBox="0 -1300 3000 1300" aria-hidden="true"><path d="M511 -787C1093 -1421 2155 -1280 2688 -673"/></svg>Archia</a>
-    <nav class="nav" id="nav" aria-label="Sections">
+    <a href="index.html" class="wordmark" aria-label="Archia, home" data-i18n-attr="aria-label|Archia, home|Archia, Startseite"><svg class="arc" viewBox="0 -1300 3000 1300" aria-hidden="true"><path d="M511 -787C1093 -1421 2155 -1280 2688 -673"/></svg>Archia</a>
+    <nav class="nav" id="nav" aria-label="Sections" data-i18n-attr="aria-label|Sections|Bereiche">
       <a href="#architecture" data-i18n="d.nav.arch">Architecture</a>
       <a href="#ui" data-i18n="d.nav.ui">UI and UX</a>
       <a href="#library" data-i18n="d.nav.lib">All documents</a>
@@ -106,11 +106,11 @@
     <h2 id="ui-title" data-i18n="d.ui.title">How the app looks and why</h2>
     <h3 class="h3" data-i18n="d.brand">Brand</h3>
     <div class="brand">
-      <div class="sw" style="--c:#2D277F"><i></i><b>Primary</b><code>#2D277F</code></div>
-      <div class="sw" style="--c:#9B76FA"><i></i><b>Arc</b><code>#9B76FA</code></div>
-      <div class="sw" style="--c:#1A1650"><i></i><b>Deep</b><code>#1A1650</code></div>
-      <div class="sw" style="--c:#F3F0FF"><i></i><b>Light</b><code>#F3F0FF</code></div>
-      <div class="sw" style="--c:#64748B"><i></i><b>Neutral</b><code>#64748B</code></div>
+      <div class="sw" style="--c:#2D277F"><i></i><b data-i18n="d.c1">Primary</b><code>#2D277F</code></div>
+      <div class="sw" style="--c:#9B76FA"><i></i><b data-i18n="d.c2">Arc</b><code>#9B76FA</code></div>
+      <div class="sw" style="--c:#1A1650"><i></i><b data-i18n="d.c3">Deep</b><code>#1A1650</code></div>
+      <div class="sw" style="--c:#F3F0FF"><i></i><b data-i18n="d.c4">Light</b><code>#F3F0FF</code></div>
+      <div class="sw" style="--c:#64748B"><i></i><b data-i18n="d.c5">Neutral</b><code>#64748B</code></div>
       <div class="type"><span class="t-display">Aa</span><b>Manrope ExtraBold</b><small data-i18n="d.titles">Titles</small></div>
       <div class="type"><span class="t-body">Aa</span><b>Inter</b><small data-i18n="d.body">Body text</small></div>
     </div>
@@ -129,11 +129,11 @@
     <h3 class="h3" data-i18n="d.screens">Screens</h3>
     <p class="sub tight" data-i18n="d.ui.sub">Demo data. Click a screen to enlarge.</p>
     <div class="shots">
-      <figure class="shot"><button type="button" data-shot="img/ui/1-landing.jpg"><span class="frame"><i></i><i></i><i></i></span><img src="img/ui/1-landing.jpg" alt="Archia landing page" width="800" height="500" loading="lazy"></button><figcaption><b>1</b><span data-i18n="d.ui1">Landing page</span></figcaption></figure>
-      <figure class="shot"><button type="button" data-shot="img/ui/2-find-company.jpg"><span class="frame"><i></i><i></i><i></i></span><img src="img/ui/2-find-company.jpg" alt="Sign-up: find your company in the commercial register" width="800" height="500" loading="lazy"></button><figcaption><b>2</b><span data-i18n="d.ui2">Find your company</span></figcaption></figure>
-      <figure class="shot"><button type="button" data-shot="img/ui/3-loan-request.jpg"><span class="frame"><i></i><i></i><i></i></span><img src="img/ui/3-loan-request.jpg" alt="Loan request: amount and term" width="800" height="500" loading="lazy"></button><figcaption><b>3</b><span data-i18n="d.ui3">Loan request</span></figcaption></figure>
-      <figure class="shot"><button type="button" data-shot="img/ui/4-dashboard.jpg"><span class="frame"><i></i><i></i><i></i></span><img src="img/ui/4-dashboard.jpg" alt="Company home with assessment and rate range" width="800" height="500" loading="lazy"></button><figcaption><b>4</b><span data-i18n="d.ui4">Company home</span></figcaption></figure>
-      <figure class="shot wide"><button type="button" data-shot="img/ui/5-offers.jpg"><span class="frame"><i></i><i></i><i></i></span><img src="img/ui/5-offers.jpg" alt="Offers compared side by side" width="800" height="500" loading="lazy"></button><figcaption><b>5</b><span data-i18n="d.ui5">Offers side by side</span></figcaption></figure>
+      <figure class="shot"><button type="button" data-shot="img/ui/1-landing.jpg"><span class="frame"><i></i><i></i><i></i></span><img src="img/ui/1-landing.jpg" alt="Archia landing page" data-i18n-attr="alt|Archia landing page|Startseite von Archia" width="800" height="500" loading="lazy"></button><figcaption><b>1</b><span data-i18n="d.ui1">Landing page</span></figcaption></figure>
+      <figure class="shot"><button type="button" data-shot="img/ui/2-find-company.jpg"><span class="frame"><i></i><i></i><i></i></span><img src="img/ui/2-find-company.jpg" alt="Sign-up: find your company in the commercial register" data-i18n-attr="alt|Sign-up: find your company in the commercial register|Registrierung: Unternehmen im Handelsregister finden" width="800" height="500" loading="lazy"></button><figcaption><b>2</b><span data-i18n="d.ui2">Find your company</span></figcaption></figure>
+      <figure class="shot"><button type="button" data-shot="img/ui/3-loan-request.jpg"><span class="frame"><i></i><i></i><i></i></span><img src="img/ui/3-loan-request.jpg" alt="Loan request: amount and term" data-i18n-attr="alt|Loan request: amount and term|Kreditanfrage: Betrag und Laufzeit" width="800" height="500" loading="lazy"></button><figcaption><b>3</b><span data-i18n="d.ui3">Loan request</span></figcaption></figure>
+      <figure class="shot"><button type="button" data-shot="img/ui/4-dashboard.jpg"><span class="frame"><i></i><i></i><i></i></span><img src="img/ui/4-dashboard.jpg" alt="Company home with assessment and rate range" data-i18n-attr="alt|Company home with assessment and rate range|Unternehmensübersicht mit Einschätzung und Zinsspanne" width="800" height="500" loading="lazy"></button><figcaption><b>4</b><span data-i18n="d.ui4">Company home</span></figcaption></figure>
+      <figure class="shot wide"><button type="button" data-shot="img/ui/5-offers.jpg"><span class="frame"><i></i><i></i><i></i></span><img src="img/ui/5-offers.jpg" alt="Offers compared" data-i18n-attr="alt|Offers compared|Angebote im Vergleich" width="800" height="500" loading="lazy"></button><figcaption><b>5</b><span data-i18n="d.ui5">Offers side by side</span></figcaption></figure>
     </div>
   </div>
 </section>
@@ -202,7 +202,7 @@
   <img alt="">
 </dialog>
 
-<script src="i18n.js?v=5"></script>
-<script src="script.js?v=5"></script>
+<script src="i18n.js?v=7"></script>
+<script src="script.js?v=7"></script>
 </body>
 </html>
