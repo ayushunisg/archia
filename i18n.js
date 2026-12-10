@@ -38,7 +38,7 @@
     "why.o2": "Immer wieder alles erklären",
     "why.o3": "Kein Gefühl für einen fairen Zins",
     "why.o4": "Wochenlanges Hin und Her",
-    "why.new": "Mit Archia",
+    "why.new": "Mit",
     "why.n1": "Zahlen nur einmal erfassen",
     "why.n2": "Kreditgeber reichen Angebote ein",
     "why.n3": "Vergleichen und das beste Angebot wählen",

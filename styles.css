@@ -390,3 +390,11 @@ svg use { pointer-events: none; }
 .pr h3 { font-family: var(--display); font-weight: 800; font-size: 16.5px; color: var(--deep); margin-bottom: 4px; }
 .pr p { font-size: 14px; color: var(--ink-2); }
 #ui .h3:first-of-type { margin-top: 36px; }
+
+/* v5: full wordmark in the newsletter pop-up and in the "With Archia" box */
+.vs-title { gap: 8px !important; align-items: baseline !important; }
+.vs-mark { --wm: 21px; padding-top: .36em; }
+.vs-col.new .vs-title { color: #fff; }
+.nl-logo { margin-bottom: 16px; }
+.nl-mark { --wm: 34px; color: var(--primary); }
+.nl-mark .arc path { stroke-dasharray: 2600; stroke-dashoffset: 2600; animation: draw 1.2s .15s var(--ease) forwards; }
