@@ -49,7 +49,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /* ---------- documentation: ADR list ---------- */
 const adrList = document.getElementById("adr-list");
-adrList.innerHTML = ADRS.map(([n, title, slug]) =>
+if (adrList) adrList.innerHTML = ADRS.map(([n, title, slug]) =>
   `<li><a href="${REPO}${n}-${slug}.md" target="_blank" rel="noopener"><span class="n">${n}</span><span>${title}</span></a></li>`).join("");
 
 /* ---------- contact email everywhere ---------- */
@@ -59,13 +59,15 @@ function fillEmails() {
 fillEmails();
 document.addEventListener("langchange", fillEmails);
 
-/* ---------- header: solid after the hero, menu on small screens, current section ---------- */
+/* ---------- header: solid after the hero (always solid on the docs page), menu, current section ---------- */
 const bar = document.querySelector(".bar");
 const hero = document.querySelector(".hero");
 const menuBtn = document.querySelector(".menu-btn");
-const onScroll = () => bar.classList.toggle("solid", window.scrollY > hero.offsetHeight - 90);
-onScroll();
-window.addEventListener("scroll", onScroll, { passive: true });
+if (hero) {
+  const onScroll = () => bar.classList.toggle("solid", window.scrollY > hero.offsetHeight - 90);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+}
 menuBtn.addEventListener("click", () => {
   const open = !bar.classList.contains("open");
   bar.classList.toggle("open", open);
@@ -74,7 +76,7 @@ menuBtn.addEventListener("click", () => {
 document.querySelectorAll(".nav a").forEach((a) => a.addEventListener("click", () => {
   bar.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false");
 }));
-const navLinks = [...document.querySelectorAll(".nav a")];
+const navLinks = [...document.querySelectorAll('.nav a[href^="#"]')];
 const spy = new IntersectionObserver((entries) => {
   entries.forEach((e) => {
     if (!e.isIntersecting) return;
@@ -82,10 +84,10 @@ const spy = new IntersectionObserver((entries) => {
   });
 }, { rootMargin: "-45% 0px -50% 0px" });
 document.querySelectorAll("main section[id]").forEach((s) => spy.observe(s));
-new IntersectionObserver(([e]) => { if (e.isIntersecting) navLinks.forEach((a) => a.removeAttribute("aria-current")); }, { threshold: .5 }).observe(hero);
+if (hero) new IntersectionObserver(([e]) => { if (e.isIntersecting) navLinks.forEach((a) => a.removeAttribute("aria-current")); }, { threshold: .5 }).observe(hero);
 
 /* ---------- reveal on scroll ---------- */
-const revealables = document.querySelectorAll(".sec h2, .sec .sub, .steps li, .fact, .card, .status, .arch, .table-wrap, .props > div, .lib, .person, .cform");
+const revealables = document.querySelectorAll(".sec h2, .sec .sub, .flow, .chips-row, .vs-col, .tile, .person, .cform, .stat, .journey, .arch, .built > div, .shot, .lib");
 const rv = new IntersectionObserver((entries) => entries.forEach((e) => {
   if (e.isIntersecting) { e.target.classList.add("in"); rv.unobserve(e.target); }
 }), { rootMargin: "0px 0px -8% 0px" });
@@ -95,13 +97,20 @@ revealables.forEach((el) => {
   el.classList.add("reveal"); rv.observe(el);
 });
 
-/* ---------- dialogs: newsletter (Learn more) and privacy policy ---------- */
+/* ---------- dialogs: newsletter (Learn more), privacy policy, screenshots ---------- */
+const lightbox = document.getElementById("lightbox");
 document.addEventListener("click", (e) => {
   const opener = e.target.closest("[data-open]");
   if (opener) {
     const d = document.getElementById(opener.dataset.open);
     if (d && !d.open) d.showModal();
     return;
+  }
+  const shot = e.target.closest("[data-shot]");
+  if (shot && lightbox) {
+    const img = lightbox.querySelector("img");
+    img.src = shot.dataset.shot; img.alt = shot.querySelector("img").alt;
+    lightbox.showModal(); return;
   }
   const closer = e.target.closest("[data-close]");
   if (closer) closer.closest("dialog").close();
@@ -111,10 +120,11 @@ document.querySelectorAll("dialog").forEach((d) => d.addEventListener("click", (
   const r = d.getBoundingClientRect();
   if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close();
 }));
+lightbox?.querySelector("img").addEventListener("click", () => lightbox.close());
 
 const nlForm = document.getElementById("nl-form");
 const nlMsg = document.getElementById("nl-msg");
-nlForm.addEventListener("submit", async (e) => {
+nlForm?.addEventListener("submit", async (e) => {
   e.preventDefault();
   const input = nlForm.email;
   const email = input.value.trim();
@@ -136,11 +146,11 @@ nlForm.addEventListener("submit", async (e) => {
     nlMsg.className = "nl-msg err"; nlMsg.textContent = t("nl.fail");
   }
 });
-document.getElementById("newsletter").addEventListener("close", () => { nlMsg.textContent = ""; nlForm.email.removeAttribute("aria-invalid"); });
+document.getElementById("newsletter")?.addEventListener("close", () => { nlMsg.textContent = ""; nlForm.email.removeAttribute("aria-invalid"); });
 
 /* ---------- contact form: opens the visitor's email app ---------- */
 const cForm = document.getElementById("contact-form");
-cForm.addEventListener("submit", (e) => {
+cForm?.addEventListener("submit", (e) => {
   e.preventDefault();
   let bad = null;
   ["name", "email", "message"].forEach((n) => {
@@ -160,6 +170,7 @@ cForm.addEventListener("submit", (e) => {
    so the trails grow in as the "exposure" starts and then keep turning. Now and then a shooting star. */
 (function sky() {
   const canvas = document.querySelector(".sky");
+  if (!canvas) return;
   const ctx = canvas.getContext("2d");
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const TINTS = ["255,255,255", "255,255,255", "233,226,255", "201,182,255", "214,228,255"];

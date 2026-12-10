@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Documentation · Archia</title>
+  <meta name="description" content="How Archia is built: status, loan journey, architecture, user interface and the full documentation on GitHub.">
+  <meta name="theme-color" content="#1A1650">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="docs">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></symbol>
+    <symbol id="i-sim" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3M7.5 15h9"/></symbol>
+    <symbol id="i-wait" viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 5 10 5 10 9s-10 4-10 9M17 3c0 5-10 5-10 9s10 4 10 9"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0zM12 17v5"/></symbol>
+    <symbol id="i-profile" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 16v-3M12 16V9M16 16v-5"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></symbol>
+    <symbol id="i-offers" viewBox="0 0 24 24"><path d="M4 13h4l1.5 3h5L16 13h4"/><path d="M5.5 5h13L20 13v6H4v-6z"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M14 9l2 2"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v2M12 16v2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-4.5"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2zM4 5v16M8 7h8"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M7 15l4-4 3 3 5-6"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24"><path d="M3 9l2-5h14l2 5M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM5 13v8h14v-8"/></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2zM9 7h6M9 11h6M9 15h3"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></symbol>
+    <symbol id="i-gh" viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></symbol>
+  </defs>
+</svg>
+<a class="skip" href="#status" data-i18n="skip">Skip to content</a>
+
+<header class="bar solid" id="top">
+  <div class="bar-in">
+    <a href="index.html" class="wordmark" aria-label="Archia, home"><svg class="arc" viewBox="0 -1300 3000 1300" aria-hidden="true"><path d="M511 -787C1093 -1421 2155 -1280 2688 -673"/></svg>Archia</a>
+    <nav class="nav" id="nav" aria-label="Sections">
+      <a href="#status" data-i18n="d.nav.status">Status</a>
+      <a href="#journey" data-i18n="d.nav.journey">Loan journey</a>
+      <a href="#architecture" data-i18n="d.nav.arch">Architecture</a>
+      <a href="#ui" data-i18n="d.nav.ui">UI</a>
+      <a href="#library" data-i18n="d.nav.lib">All documents</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="de" aria-pressed="false">DE</button>
+    </div>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<section class="doc-hero">
+  <div class="wrap">
+    <a class="back-link" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span data-i18n="d.back">Back to home</span></a>
+    <h1 data-i18n="nav.docs">Documentation</h1>
+    <p class="dev-badge"><span class="pulse" aria-hidden="true"></span><span data-i18n="badge">In development</span></p>
+  </div>
+</section>
+
+<!-- Status -->
+<section class="sec" id="status" aria-labelledby="st-title">
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="d.nav.status">Status</p>
+    <h2 id="st-title" data-i18n="d.st.title">Where we are</h2>
+    <div class="stat-grid">
+      <article class="stat ok"><span class="stat-ic"><svg><use href="#i-ok"/></svg></span><h3 data-i18n="d.st1">Works locally</h3>
+        <ul><li data-i18n="d.st1a">8 services</li><li data-i18n="d.st1b">Full loan flow</li><li data-i18n="d.st1c">Web app, 4 roles</li></ul></article>
+      <article class="stat sim"><span class="stat-ic"><svg><use href="#i-sim"/></svg></span><h3 data-i18n="d.st2">Simulated</h3>
+        <ul><li data-i18n="d.st2a">Commercial register</li><li data-i18n="d.st2b">Data sources except bexio</li><li data-i18n="d.st2c">Market simulation</li></ul></article>
+      <article class="stat wait"><span class="stat-ic"><svg><use href="#i-wait"/></svg></span><h3 data-i18n="d.st3">Not yet tested</h3>
+        <ul><li>Docker deploy</li><li>RabbitMQ</li><li>Keycloak</li><li data-i18n="d.st3a">Live bexio</li><li data-i18n="d.st3b">Payments, ID check</li></ul></article>
+      <article class="stat warn"><span class="stat-ic"><svg><use href="#i-warn"/></svg></span><h3 data-i18n="d.st4">Before real data</h3>
+        <ul><li data-i18n="d.st4a">AI data agreement</li><li data-i18n="d.st4b">Hosting region check</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<!-- Loan journey -->
+<section class="sec tint" id="journey" aria-labelledby="jr-title">
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="d.nav.journey">Loan journey</p>
+    <h2 id="jr-title" data-i18n="d.jr.title">From data to payout</h2>
+    <ol class="journey">
+      <li><span class="j-ic"><svg><use href="#i-plug"/></svg></span><b data-i18n="d.j1">Connect</b></li>
+      <li><span class="j-ic"><svg><use href="#i-profile"/></svg></span><b data-i18n="d.j2">Score</b></li>
+      <li><span class="j-ic"><svg><use href="#i-send"/></svg></span><b data-i18n="d.j3">Request</b></li>
+      <li><span class="j-ic"><svg><use href="#i-offers"/></svg></span><b data-i18n="d.j4">Offers</b></li>
+      <li><span class="j-ic"><svg><use href="#i-key"/></svg></span><b data-i18n="d.j5">Unlock</b><small>CHF 190</small></li>
+      <li><span class="j-ic"><svg><use href="#i-coin"/></svg></span><b data-i18n="d.j6">Payout</b></li>
+      <li><span class="j-ic"><svg><use href="#i-shield"/></svg></span><b data-i18n="d.j7">14 days</b><small data-i18n="d.j7d">to report issues</small></li>
+    </ol>
+    <div class="who">
+      <span><i class="dot co"></i><span data-i18n="d.who1">Company: steps 1 to 5</span></span>
+      <span><i class="dot le"></i><span data-i18n="d.who2">Lender: offer and payout</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- Architecture -->
+<section class="sec" id="architecture" aria-labelledby="ar-title">
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="d.nav.arch">Architecture</p>
+    <h2 id="ar-title" data-i18n="d.ar.title">Eight services, one web app</h2>
+    <div class="arch" role="img" aria-label="Browser to web app and BFF, to eight services; event services connect through a message broker; accounting connects to the bexio API.">
+      <div class="node">Browser</div>
+      <div class="down" aria-hidden="true"></div>
+      <div class="node strong">Web app + BFF <small>Next.js</small></div>
+      <div class="down" aria-hidden="true"></div>
+      <div class="svcs">
+        <div class="svc-node"><svg><use href="#i-user"/></svg><b>Identity</b><small data-i18n="d.s1">accounts, roles</small></div>
+        <div class="svc-node ev"><svg><use href="#i-book"/></svg><b>Accounting</b><small data-i18n="d.s2">imports</small></div>
+        <div class="svc-node ev"><svg><use href="#i-chart"/></svg><b>Intelligence</b><small data-i18n="d.s3">scoring</small></div>
+        <div class="svc-node ev"><svg><use href="#i-store"/></svg><b>Marketplace</b><small data-i18n="d.s4">matching, offers</small></div>
+        <div class="svc-node ev"><svg><use href="#i-receipt"/></svg><b>Billing</b><small data-i18n="d.s5">fees, payment</small></div>
+        <div class="svc-node"><svg><use href="#i-chat"/></svg><b>Advisory</b><small data-i18n="d.s6">AI assistant</small></div>
+        <div class="svc-node ev"><svg><use href="#i-bell"/></svg><b>Notification</b><small data-i18n="d.s7">alerts</small></div>
+        <div class="svc-node ev"><svg><use href="#i-shield"/></svg><b>Audit</b><small data-i18n="d.s8">tamper-evident log</small></div>
+      </div>
+      <div class="arch-foot">
+        <div class="node"><span data-i18n="docs.broker">Message broker</span> <small>RabbitMQ</small></div>
+        <div class="node">bexio API</div>
+      </div>
+      <p class="key"><span class="dot" aria-hidden="true"></span><span data-i18n="docs.key">Exchanges events through the broker</span></p>
+    </div>
+    <div class="built">
+      <div><h4 data-i18n="d.props">Built-in safeguards</h4>
+        <p class="chips"><span data-i18n="d.p1">Database per service</span><span data-i18n="d.p2">Row-level security</span><span data-i18n="d.p3">Outbox and inbox</span><span data-i18n="d.p4">Exact decimals</span><span data-i18n="d.p5">Contracts checked in CI</span></p></div>
+      <div><h4 data-i18n="d.stack">Tech stack</h4>
+        <p class="chips"><span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>RabbitMQ</span><span>Keycloak</span><span>Next.js</span><span>TypeScript</span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- UI -->
+<section class="sec tint" id="ui" aria-labelledby="ui-title">
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="d.nav.ui">UI</p>
+    <h2 id="ui-title" data-i18n="d.ui.title">The app, screen by screen</h2>
+    <p class="sub" data-i18n="d.ui.sub">Demo data. Click a screen to enlarge.</p>
+    <div class="shots">
+      <figure class="shot"><button type="button" data-shot="img/ui/1-landing.jpg"><span class="frame"><i></i><i></i><i></i></span><img src="img/ui/1-landing.jpg" alt="Archia landing page" width="800" height="500" loading="lazy"></button><figcaption><b>1</b><span data-i18n="d.ui1">Landing page</span></figcaption></figure>
+      <figure class="shot"><button type="button" data-shot="img/ui/2-find-company.jpg"><span class="frame"><i></i><i></i><i></i></span><img src="img/ui/2-find-company.jpg" alt="Sign-up: find your company in the commercial register" width="800" height="500" loading="lazy"></button><figcaption><b>2</b><span data-i18n="d.ui2">Find your company</span></figcaption></figure>
+      <figure class="shot"><button type="button" data-shot="img/ui/3-loan-request.jpg"><span class="frame"><i></i><i></i><i></i></span><img src="img/ui/3-loan-request.jpg" alt="Loan request: amount and term" width="800" height="500" loading="lazy"></button><figcaption><b>3</b><span data-i18n="d.ui3">Loan request</span></figcaption></figure>
+      <figure class="shot"><button type="button" data-shot="img/ui/4-dashboard.jpg"><span class="frame"><i></i><i></i><i></i></span><img src="img/ui/4-dashboard.jpg" alt="Company home with assessment and rate range" width="800" height="500" loading="lazy"></button><figcaption><b>4</b><span data-i18n="d.ui4">Company home</span></figcaption></figure>
+      <figure class="shot wide"><button type="button" data-shot="img/ui/5-offers.jpg"><span class="frame"><i></i><i></i><i></i></span><img src="img/ui/5-offers.jpg" alt="Offers compared side by side" width="800" height="500" loading="lazy"></button><figcaption><b>5</b><span data-i18n="d.ui5">Offers side by side</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- Library -->
+<section class="sec" id="library" aria-labelledby="lib-title">
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="d.nav.lib">All documents</p>
+    <h2 id="lib-title" data-i18n="d.lib.title">Everything on GitHub</h2>
+    <p class="sub" data-i18n="docs.en">All documents are in English.</p>
+    <div class="lib">
+      <details open>
+        <summary><span data-i18n="docs.g1">Overview and design</span><small>5</small></summary>
+        <ul>
+          <li><a href="https://github.com/VanvikTOR03/credsort#readme" target="_blank" rel="noopener">README</a></li>
+          <li><a href="https://github.com/VanvikTOR03/credsort/blob/main/docs/design/README.md" target="_blank" rel="noopener">Brand, UX principles and the sign-up journey</a></li>
+          <li><a href="https://github.com/VanvikTOR03/credsort/blob/main/docs/CredSort_Master_Product_Development_Plan_EN_v1.md" target="_blank" rel="noopener">Master product and development plan</a></li>
+          <li><a href="https://github.com/VanvikTOR03/credsort/blob/main/docs/CredSort_Architecture_Implementation_Plan_EN_v1.md" target="_blank" rel="noopener">Architecture baseline and implementation plan</a></li>
+          <li><a href="https://github.com/VanvikTOR03/credsort/blob/main/docs/CredSort_Diagrams_as_Code_EN.md" target="_blank" rel="noopener">Diagrams as code</a></li>
+        </ul>
+      </details>
+      <details>
+        <summary><span data-i18n="docs.g2">Architecture views</span><small>9</small></summary>
+        <ul>
+          <li><a href="https://github.com/VanvikTOR03/credsort/blob/main/docs/architecture/01-architecture-review.md" target="_blank" rel="noopener"><span class="n">01</span>Architecture review</a></li>
+          <li><a href="https://github.com/VanvikTOR03/credsort/blob/main/docs/architecture/02-use-case-and-screens.md" target="_blank" rel="noopener"><span class="n">02</span>Use case, users, screens, business model</a></li>
+          <li><a href="https://github.com/VanvikTOR03/credsort/blob/main/docs/architecture/03-domain-model.md" target="_blank" rel="noopener"><span class="n">03</span>Domain and service model</a></li>
+          <li><a href="https://github.com/VanvikTOR03/credsort/blob/main/docs/architecture/04-architecture-characteristics.md" target="_blank" rel="noopener"><span class="n">04</span>Architecture characteristics</a></li>
+          <li><a href="https://github.com/VanvikTOR03/credsort/blob/main/docs/architecture/05-architecture-style.md" target="_blank" rel="noopener"><span class="n">05</span>Architecture style and trade-offs</a></li>
+          <li><a href="https://github.com/VanvikTOR03/credsort/blob/main/docs/architecture/06-runtime-and-integration.md" target="_blank" rel="noopener"><span class="n">06</span>Runtime and integration</a></li>
+          <li><a href="https://github.com/VanvikTOR03/credsort/blob/main/docs/architecture/07-failure-modes-and-risks.md" target="_blank" rel="noopener"><span class="n">07</span>Failure modes and risks</a></li>
+          <li><a href="https://github.com/VanvikTOR03/credsort/blob/main/docs/architecture/08-security-and-data-protection.md" target="_blank" rel="noopener"><span class="n">08</span>Security and data protection</a></li>
+          <li><a href="https://github.com/VanvikTOR03/credsort/blob/main/docs/architecture/09-deployment-and-operations.md" target="_blank" rel="noopener"><span class="n">09</span>Deployment and operations</a></li>
+        </ul>
+      </details>
+      <details>
+        <summary><span data-i18n="docs.g3">Architecture decision records</span><small>34</small></summary>
+        <ul class="adr" id="adr-list"></ul>
+      </details>
+      <details>
+        <summary><span data-i18n="docs.g4">Run it locally</span><small>4</small></summary>
+        <div class="run">
+<pre><code><span class="c"># 1. Install (Python 3.11+, Node.js 20+)</span>
+python3 -m venv .venv && source .venv/bin/activate
+pip install -e "libs/credsort-common[test]" pgserver
+cd web && npm install && cd ..
+
+<span class="c"># 2. Optional: AI assistant</span>
+cp .env.example .env
+
+<span class="c"># 3. Backend with demo data</span>
+python scripts/dev_up.py      <span class="c"># wait for "seed done"</span>
+
+<span class="c"># 4. Web app</span>
+cd web && npm run dev        <span class="c"># http://localhost:3000</span></code></pre>
+        </div>
+      </details>
+    </div>
+    <p class="repo"><a class="btn ghost" href="https://github.com/VanvikTOR03/credsort" target="_blank" rel="noopener"><svg class="gh"><use href="#i-gh"/></svg><span data-i18n="docs.repo">View on GitHub</span></a></p>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a href="index.html" class="wordmark light sm" aria-label="Archia, home"><svg class="arc" viewBox="0 -1300 3000 1300" aria-hidden="true"><path d="M511 -787C1093 -1421 2155 -1280 2688 -673"/></svg>Archia</a>
+    <p class="copy">© 2026 Archia</p>
+    <nav class="foot-links" aria-label="Footer">
+      <button type="button" class="ulink" data-open="privacy" data-i18n="foot.privacy">Privacy policy</button>
+      <a class="ulink" href="index.html#contact" data-i18n="nav.contact">Contact</a>
+      <a class="ulink" href="index.html" data-i18n="d.home">Home</a>
+    </nav>
+  </div>
+</footer>
+
+<dialog class="dlg wide" id="privacy" aria-labelledby="pp-title">
+  <button class="x" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <h2 id="pp-title" data-i18n="foot.privacy">Privacy policy</h2>
+  <div class="pp" data-i18n="pp.body"></div>
+</dialog>
+
+<dialog class="lightbox" id="lightbox" aria-label="Screen">
+  <button class="x" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <img alt="">
+</dialog>
+
+<script src="i18n.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

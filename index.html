@@ -11,19 +11,41 @@
   <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="home">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0zM12 17v5"/></symbol>
+    <symbol id="i-profile" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 16v-3M12 16V9M16 16v-5"/></symbol>
+    <symbol id="i-offers" viewBox="0 0 24 24"><path d="M4 13h4l1.5 3h5L16 13h4"/><path d="M5.5 5h13L20 13v6H4v-6z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></symbol>
+    <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 10 12 4l9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/></symbol>
+    <symbol id="i-question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-once" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+    <symbol id="i-come" viewBox="0 0 24 24"><path d="M3 12h11M10 7l5 5-5 5"/><path d="M15 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/></symbol>
+    <symbol id="i-side" viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="16" rx="2"/><rect x="14" y="4" width="7" height="16" rx="2"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
+    <symbol id="i-swiss" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 7.5v9M7.5 12h9" stroke-width="3"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v2M12 16v2"/></symbol>
+    <symbol id="i-li" viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></symbol>
+  </defs>
+</svg>
 <a class="skip" href="#how" data-i18n="skip">Skip to content</a>
 
-<!-- ================= Header ================= -->
 <header class="bar" id="top">
   <div class="bar-in">
     <a href="#top" class="wordmark light" aria-label="Archia, back to top"><svg class="arc" viewBox="0 -1300 3000 1300" aria-hidden="true"><path d="M511 -787C1093 -1421 2155 -1280 2688 -673"/></svg>Archia</a>
     <nav class="nav" id="nav" aria-label="Sections">
       <a href="#how" data-i18n="nav.how">How it works</a>
-      <a href="#offer" data-i18n="nav.offer">For companies and lenders</a>
-      <a href="#docs" data-i18n="nav.docs">Documentation</a>
+      <a href="#why" data-i18n="nav.why">Why us</a>
       <a href="#team" data-i18n="nav.team">Meet the team</a>
       <a href="#contact" data-i18n="nav.contact">Contact</a>
+      <a href="docs.html" class="nav-page" data-i18n="nav.docs">Documentation</a>
     </nav>
     <div class="lang" role="group" aria-label="Language">
       <button type="button" data-lang="en" aria-pressed="true">EN</button>
@@ -34,11 +56,10 @@
 </header>
 
 <main>
-<!-- ================= Hero ================= -->
 <section class="hero" aria-labelledby="hero-title">
   <canvas class="sky" aria-hidden="true"></canvas>
   <div class="hero-in">
-    <p class="dev-badge"><span class="pulse" aria-hidden="true"></span><span data-i18n="hero.badge">In development · MVP</span></p>
+    <p class="dev-badge"><span class="pulse" aria-hidden="true"></span><span data-i18n="badge">In development</span></p>
     <h1 id="hero-title" data-i18n="hero.title">Business loans, made <em>simple</em> and <em>transparent</em>.</h1>
     <p class="lead" data-i18n="hero.lead">One profile. Offers from matching lenders, side by side.</p>
     <div class="cta">
@@ -48,262 +69,141 @@
   <a href="#how" class="scroll-cue" aria-label="Scroll to How it works"><span></span></a>
 </section>
 
-<!-- ================= How it works ================= -->
+<!-- How it works: four steps on one line -->
 <section class="sec" id="how" aria-labelledby="how-title">
   <div class="wrap">
-    <p class="eyebrow" data-i18n="how.eyebrow">How it works</p>
-    <h2 id="how-title" data-i18n="how.title">From accounting data to the best offer</h2>
-    <p class="sub" data-i18n="how.sub">Swiss SMEs usually ask one or two banks for credit, with little idea what rate to expect. Lenders, in turn, spend time on applications that never fit their book. Archia turns a company's accounting data into one standardised financing profile.</p>
-    <ol class="steps">
-      <li><b data-i18n="how.s1">Connect accounting</b><span data-i18n="how.s1d">bexio, Abacus, Banana, Excel, an annual report or your accountant.</span></li>
-      <li><b data-i18n="how.s2">Score and profile</b><span data-i18n="how.s2d">A preliminary assessment with the factors that drive it.</span></li>
-      <li><b data-i18n="how.s3">Request offers</b><span data-i18n="how.s3d">Your full profile is shared only with lenders that match.</span></li>
-      <li><b data-i18n="how.s4">Lenders send offers</b><span data-i18n="how.s4d">Anonymous at first, compared by total cost.</span></li>
-      <li><b data-i18n="how.s5">Unlock and choose</b><span data-i18n="how.s5d">Pay CHF 190 once to see lender names, then pick one.</span></li>
-      <li><b data-i18n="how.s6">Payout</b><span data-i18n="how.s6d">The lender pays out directly and confirms it.</span></li>
-      <li><b data-i18n="how.s7">14-day window</b><span data-i18n="how.s7d">Time to report a problem before the deal is final.</span></li>
+    <p class="eyebrow" data-i18n="nav.how">How it works</p>
+    <h2 id="how-title" data-i18n="how.title">Four steps to your best offer</h2>
+    <ol class="flow">
+      <li><span class="flow-ic"><svg><use href="#i-plug"/></svg></span><b data-i18n="how.s1">Connect</b><span data-i18n="how.s1d">your accounting</span></li>
+      <li><span class="flow-ic"><svg><use href="#i-profile"/></svg></span><b data-i18n="how.s2">Profile</b><span data-i18n="how.s2d">one standard view</span></li>
+      <li><span class="flow-ic"><svg><use href="#i-offers"/></svg></span><b data-i18n="how.s3">Offers</b><span data-i18n="how.s3d">lenders compete</span></li>
+      <li><span class="flow-ic"><svg><use href="#i-check"/></svg></span><b data-i18n="how.s4">Choose</b><span data-i18n="how.s4d">lowest total cost</span></li>
     </ol>
-    <div class="facts">
-      <div class="fact"><b data-i18n="how.f1">We never handle loan money</b><span data-i18n="how.f1d">Lenders pay out directly to the company.</span></div>
-      <div class="fact"><b data-i18n="how.f2">One-off CHF 190 per request</b><span data-i18n="how.f2d">Free to sign up. The fee covers the identity check.</span></div>
-      <div class="fact"><b data-i18n="how.f3">Fees never influence ranking</b><span data-i18n="how.f3d">Matching uses only the profile the company disclosed.</span></div>
-    </div>
+    <ul class="chips-row">
+      <li><svg><use href="#i-tag"/></svg><span data-i18n="how.c1">Free sign-up</span></li>
+      <li><svg><use href="#i-coin"/></svg><span data-i18n="how.c2">CHF 190 once per request</span></li>
+      <li><svg><use href="#i-lock"/></svg><span data-i18n="how.c3">We never touch loan money</span></li>
+    </ul>
   </div>
 </section>
 
-<!-- ================= For companies and lenders ================= -->
-<section class="sec tint" id="offer" aria-labelledby="offer-title">
+<!-- Why us: the usual way vs Archia, then six reasons -->
+<section class="sec tint" id="why" aria-labelledby="why-title">
   <div class="wrap">
-    <p class="eyebrow" data-i18n="offer.eyebrow">Two sides, one marketplace</p>
-    <h2 id="offer-title" data-i18n="offer.title">For companies and lenders</h2>
-    <div class="two">
-      <article class="card">
-        <h3 data-i18n="offer.co">For companies</h3>
-        <ul class="ticks">
-          <li data-i18n="offer.co1">Find your company in the commercial register, add figures from any source and get a preliminary assessment.</li>
-          <li data-i18n="offer.co2">Assessment simulator: see how lower costs or less debt would change the assessment.</li>
-          <li data-i18n="offer.co3">Share your full profile only with lenders that match, and stop sharing any time.</li>
-          <li data-i18n="offer.co4">Compare offers by <b>total cost</b>, including all fees.</li>
-          <li data-i18n="offer.co5"><b>Free to sign up.</b> One-off CHF 190 per request to unlock lender names.</li>
-        </ul>
-      </article>
-      <article class="card">
-        <h3 data-i18n="offer.le">For lenders</h3>
-        <ul class="ticks">
-          <li data-i18n="offer.le1">Only see companies that match your own criteria.</li>
-          <li data-i18n="offer.le2">Standardised, verified figures instead of piles of PDFs.</li>
-          <li data-i18n="offer.le3">Filter on the complete profile with your own criteria.</li>
-          <li data-i18n="offer.le4">A simple offer flow, payout confirmation and a clear pipeline.</li>
-          <li data-i18n="offer.le5">A <b>success fee</b> only when a loan is paid out.</li>
-        </ul>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ================= Documentation ================= -->
-<section class="sec" id="docs" aria-labelledby="docs-title">
-  <div class="wrap">
-    <p class="eyebrow" data-i18n="docs.eyebrow">Documentation</p>
-    <h2 id="docs-title" data-i18n="docs.title">How Archia is built</h2>
-    <p class="sub" data-i18n="docs.sub">A service-based architecture with event-driven integration, chosen for confidentiality, data integrity and evolvability. The full documentation lives on GitHub.</p>
-
-    <div class="status">
-      <div class="status-head"><span class="pulse dark" aria-hidden="true"></span><b data-i18n="docs.status">Status: MVP in development</b></div>
-      <div class="status-grid">
-        <div><h4 data-i18n="docs.st1">Working and tested locally</h4><p data-i18n="docs.st1d">All services, the end-to-end loan flow, and the web app for companies, lenders, accountants and operators.</p></div>
-        <div><h4 data-i18n="docs.st2">Simulated in the demo</h4><p data-i18n="docs.st2d">The commercial register (fictitious companies) and every data source except the bexio adapter. The market simulation runs only in the browser.</p></div>
-        <div><h4 data-i18n="docs.st3">Not yet tested</h4><p data-i18n="docs.st3d">The Docker Compose deployment, RabbitMQ, Keycloak sign-in, the live bexio connection, a real payment provider and identity partner.</p></div>
-        <div><h4 data-i18n="docs.st4">Before real data</h4><p data-i18n="docs.st4d">The AI provider needs a data-processing agreement and a region check. Demo data only until then.</p></div>
-      </div>
-    </div>
-
-    <h3 class="h3" data-i18n="docs.arch">Architecture</h3>
-    <div class="arch" role="img" aria-label="Browser to web app and BFF, to eight services; event services connect through a message broker; accounting connects to the bexio API.">
-      <div class="node">Browser</div>
-      <div class="down" aria-hidden="true"></div>
-      <div class="node strong">Web app + BFF <small>Next.js</small></div>
-      <div class="down" aria-hidden="true"></div>
-      <div class="svcs">
-        <div class="node">Identity</div><div class="node ev">Accounting</div><div class="node ev">Intelligence</div><div class="node ev">Marketplace</div>
-        <div class="node ev">Billing</div><div class="node">Advisory</div><div class="node ev">Notification</div><div class="node ev">Audit</div>
-      </div>
-      <div class="arch-foot">
-        <div class="node"><span data-i18n="docs.broker">Message broker</span> <small>RabbitMQ</small></div>
-        <div class="node">bexio API</div>
-      </div>
-      <p class="key"><span class="dot" aria-hidden="true"></span><span data-i18n="docs.key">Exchanges events through the message broker</span></p>
-    </div>
-
-    <div class="table-wrap">
-      <table class="svc">
-        <thead><tr><th data-i18n="docs.svc">Service</th><th data-i18n="docs.resp">Responsibility</th></tr></thead>
-        <tbody>
-          <tr><td>identity</td><td data-i18n="docs.r1">Organisations, members, verification, accountant delegation, short-lived context tokens</td></tr>
-          <tr><td>accounting</td><td data-i18n="docs.r2">Accounting connections (bexio, demo data) and background imports</td></tr>
-          <tr><td>intelligence</td><td data-i18n="docs.r3">Financial data pipeline: mapping, metrics, scorecard, assessment simulator</td></tr>
-          <tr><td>marketplace</td><td data-i18n="docs.r4">Loan requests, consent, frozen published profiles, matching, offers, payout and disputes</td></tr>
-          <tr><td>billing</td><td data-i18n="docs.r5">Price books, signed fee quotes, charges exactly as quoted, the company unlock payment</td></tr>
-          <tr><td>advisory</td><td data-i18n="docs.r6">Plain-language explanations and the company assistant; replies with invented numbers are discarded</td></tr>
-          <tr><td>notification</td><td data-i18n="docs.r7">In-app notifications without financial values</td></tr>
-          <tr><td>audit</td><td data-i18n="docs.r8">Tamper-evident (hash-chained) activity log</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="props">
-      <div><h4 data-i18n="docs.props">Key properties</h4><p data-i18n="docs.propsd">One database per service, row-level security for every tenant table, transactional outbox and idempotent inbox, money as exact decimals, contracts generated and checked in CI.</p></div>
-      <div><h4 data-i18n="docs.stack">Tech stack</h4><p class="chips"><span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>RabbitMQ</span><span>Keycloak</span><span>Next.js</span><span>TypeScript</span></p></div>
-    </div>
-
-    <h3 class="h3" data-i18n="docs.lib">Documentation library</h3>
-    <p class="note-en" data-i18n="docs.en">All documents are on GitHub.</p>
-    <div class="lib">
-      <details open>
-        <summary><span data-i18n="docs.g1">Overview and design</span><small>5</small></summary>
+    <p class="eyebrow" data-i18n="nav.why">Why us</p>
+    <h2 id="why-title" data-i18n="why.title">Stop telling your story to every bank</h2>
+    <div class="vs">
+      <div class="vs-col old">
+        <h3 data-i18n="why.old">The usual way</h3>
         <ul>
-          <li><a href="https://github.com/VanvikTOR03/credsort#readme" target="_blank" rel="noopener">README: Why Archia, how it works, getting started</a></li>
-          <li><a href="https://github.com/VanvikTOR03/credsort/blob/main/docs/design/README.md" target="_blank" rel="noopener">Brand, UX principles and the sign-up journey</a></li>
-          <li><a href="https://github.com/VanvikTOR03/credsort/blob/main/docs/CredSort_Master_Product_Development_Plan_EN_v1.md" target="_blank" rel="noopener">Master product and development plan</a></li>
-          <li><a href="https://github.com/VanvikTOR03/credsort/blob/main/docs/CredSort_Architecture_Implementation_Plan_EN_v1.md" target="_blank" rel="noopener">Architecture baseline and implementation plan</a></li>
-          <li><a href="https://github.com/VanvikTOR03/credsort/blob/main/docs/CredSort_Diagrams_as_Code_EN.md" target="_blank" rel="noopener">Diagrams as code</a></li>
+          <li><svg><use href="#i-bank"/></svg><span data-i18n="why.o1">Visit lender after lender</span></li>
+          <li><svg><use href="#i-repeat"/></svg><span data-i18n="why.o2">Explain the same case again</span></li>
+          <li><svg><use href="#i-question"/></svg><span data-i18n="why.o3">No idea what's a fair rate</span></li>
+          <li><svg><use href="#i-clock"/></svg><span data-i18n="why.o4">Weeks of back and forth</span></li>
         </ul>
-      </details>
-      <details>
-        <summary><span data-i18n="docs.g2">Architecture views</span><small>9</small></summary>
+      </div>
+      <div class="vs-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="vs-col new">
+        <h3><span class="mini-mark" aria-hidden="true"><svg viewBox="0 -1300 3000 1300"><path d="M511 -787C1093 -1421 2155 -1280 2688 -673"/></svg></span><span data-i18n="why.new">With Archia</span></h3>
         <ul>
-          <li><a href="https://github.com/VanvikTOR03/credsort/blob/main/docs/architecture/01-architecture-review.md" target="_blank" rel="noopener">01 Architecture review</a></li>
-          <li><a href="https://github.com/VanvikTOR03/credsort/blob/main/docs/architecture/02-use-case-and-screens.md" target="_blank" rel="noopener">02 How Archia works: use case, users, screens, business model</a></li>
-          <li><a href="https://github.com/VanvikTOR03/credsort/blob/main/docs/architecture/03-domain-model.md" target="_blank" rel="noopener">03 Domain and service model</a></li>
-          <li><a href="https://github.com/VanvikTOR03/credsort/blob/main/docs/architecture/04-architecture-characteristics.md" target="_blank" rel="noopener">04 Architecture characteristics</a></li>
-          <li><a href="https://github.com/VanvikTOR03/credsort/blob/main/docs/architecture/05-architecture-style.md" target="_blank" rel="noopener">05 Architecture style selection and trade-offs</a></li>
-          <li><a href="https://github.com/VanvikTOR03/credsort/blob/main/docs/architecture/06-runtime-and-integration.md" target="_blank" rel="noopener">06 Runtime and integration view</a></li>
-          <li><a href="https://github.com/VanvikTOR03/credsort/blob/main/docs/architecture/07-failure-modes-and-risks.md" target="_blank" rel="noopener">07 Failure modes and risks</a></li>
-          <li><a href="https://github.com/VanvikTOR03/credsort/blob/main/docs/architecture/08-security-and-data-protection.md" target="_blank" rel="noopener">08 Security and data protection</a></li>
-          <li><a href="https://github.com/VanvikTOR03/credsort/blob/main/docs/architecture/09-deployment-and-operations.md" target="_blank" rel="noopener">09 Deployment and operations</a></li>
+          <li><svg><use href="#i-once"/></svg><span data-i18n="why.n1">Enter your figures once</span></li>
+          <li><svg><use href="#i-come"/></svg><span data-i18n="why.n2">Matching lenders come to you</span></li>
+          <li><svg><use href="#i-side"/></svg><span data-i18n="why.n3">Offers side by side</span></li>
+          <li><svg><use href="#i-up"/></svg><span data-i18n="why.n4">Lenders compete, you choose</span></li>
         </ul>
-      </details>
-      <details>
-        <summary><span data-i18n="docs.g3">Architecture decision records</span><small>34</small></summary>
-        <ul class="adr" id="adr-list"></ul>
-      </details>
-      <details>
-        <summary><span data-i18n="docs.g4">Run it locally</span><small>4</small></summary>
-        <div class="run">
-          <p data-i18n="docs.run">Requirements: Python 3.11+ and Node.js 20+. No Docker needed for local development.</p>
-<pre><code><span class="c"># 1. Install</span>
-python3 -m venv .venv && source .venv/bin/activate
-pip install -e "libs/credsort-common[test]" pgserver
-cd web && npm install && cd ..
-
-<span class="c"># 2. Optional: AI assistant (add your own Groq key)</span>
-cp .env.example .env
-
-<span class="c"># 3. Backend: embedded PostgreSQL, all services, demo data</span>
-python scripts/dev_up.py      <span class="c"># wait for "seed done"</span>
-
-<span class="c"># 4. Web app (second terminal)</span>
-cd web && npm run dev        <span class="c"># http://localhost:3000</span></code></pre>
-        </div>
-      </details>
+      </div>
     </div>
-    <p class="repo"><a class="btn ghost" href="https://github.com/VanvikTOR03/credsort" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="gh"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span data-i18n="docs.repo">View the repository on GitHub</span></a></p>
+    <div class="tiles">
+      <article class="tile"><span class="tile-ic"><svg><use href="#i-up"/></svg></span><h3 data-i18n="why.t1">Never get lowballed</h3><p data-i18n="why.t1d">Lenders compete for your loan.</p></article>
+      <article class="tile"><span class="tile-ic"><svg><use href="#i-lock"/></svg></span><h3 data-i18n="why.t2">Privacy first</h3><p data-i18n="why.t2d">You decide who sees your data.</p></article>
+      <article class="tile"><span class="tile-ic swiss"><svg><use href="#i-swiss"/></svg></span><h3 data-i18n="why.t3">Hosted in Switzerland</h3><p data-i18n="why.t3d">Under Swiss data protection law.</p></article>
+      <article class="tile"><span class="tile-ic"><svg><use href="#i-eye"/></svg></span><h3 data-i18n="why.t4">Full transparency</h3><p data-i18n="why.t4d">Compare by total cost, all fees in.</p></article>
+      <article class="tile"><span class="tile-ic"><svg><use href="#i-scale"/></svg></span><h3 data-i18n="why.t5">Neutral ranking</h3><p data-i18n="why.t5d">Fees never change the order.</p></article>
+      <article class="tile"><span class="tile-ic"><svg><use href="#i-tag"/></svg></span><h3 data-i18n="why.t6">No hidden costs</h3><p data-i18n="why.t6d">Free to join, CHF 190 once.</p></article>
+    </div>
   </div>
 </section>
 
-<!-- ================= Team ================= -->
-<section class="sec tint" id="team" aria-labelledby="team-title">
+<section class="sec" id="team" aria-labelledby="team-title">
   <div class="wrap">
-    <p class="eyebrow" data-i18n="team.eyebrow">Meet the team</p>
+    <p class="eyebrow" data-i18n="nav.team">Meet the team</p>
     <h2 id="team-title" data-i18n="team.title">The people behind Archia</h2>
-    <p class="sub" data-i18n="team.sub">A student team from the FinTech Certificate Programme at the University of St. Gallen (HSG).</p>
+    <p class="sub" data-i18n="team.sub">FinTech Certificate Programme, University of St. Gallen (HSG)</p>
     <div class="team">
       <article class="person">
-        <div class="ph"><img src="img/victor-vantsev.jpg" alt="Victor Vantsev" width="400" height="400" loading="lazy"></div>
-        <h3>Victor Vantsev</h3><p class="role">CEO</p>
-        <a class="li" href="https://www.linkedin.com/in/viktor-vantsev/" target="_blank" rel="noopener" aria-label="Victor Vantsev on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>LinkedIn</a>
+        <div class="ph"><img src="img/viktor-vantsev.jpg" alt="Viktor Vantsev" width="400" height="400" loading="lazy"></div>
+        <h3>Viktor Vantsev</h3><p class="role">CEO</p>
+        <a class="li" href="https://www.linkedin.com/in/viktor-vantsev/" target="_blank" rel="noopener" aria-label="Viktor Vantsev on LinkedIn"><svg><use href="#i-li"/></svg>LinkedIn</a>
       </article>
       <article class="person">
         <div class="ph"><img src="img/ayush-gaidhani.jpg" alt="Ayush Gaidhani" width="400" height="400" loading="lazy"></div>
         <h3>Ayush Gaidhani</h3><p class="role">CTO</p>
-        <a class="li" href="https://www.linkedin.com/in/ayush-gaidhani/" target="_blank" rel="noopener" aria-label="Ayush Gaidhani on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>LinkedIn</a>
+        <a class="li" href="https://www.linkedin.com/in/ayush-gaidhani/" target="_blank" rel="noopener" aria-label="Ayush Gaidhani on LinkedIn"><svg><use href="#i-li"/></svg>LinkedIn</a>
       </article>
       <article class="person">
         <div class="ph"><img src="img/sebastian-zwick.jpg" alt="Sebastian Zwick" width="400" height="400" loading="lazy"></div>
         <h3>Sebastian Zwick</h3><p class="role">CFO</p>
-        <a class="li" href="https://www.linkedin.com/in/sebastian-zwick-b88322226/" target="_blank" rel="noopener" aria-label="Sebastian Zwick on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>LinkedIn</a>
+        <a class="li" href="https://www.linkedin.com/in/sebastian-zwick-b88322226/" target="_blank" rel="noopener" aria-label="Sebastian Zwick on LinkedIn"><svg><use href="#i-li"/></svg>LinkedIn</a>
       </article>
       <article class="person">
         <div class="ph"><img src="img/jenath-ravichandran.jpg" alt="Jenath Ravichandran" width="400" height="400" loading="lazy"></div>
         <h3>Jenath Ravichandran</h3><p class="role">COO</p>
-        <a class="li" href="https://www.linkedin.com/in/jenathravichandran/" target="_blank" rel="noopener" aria-label="Jenath Ravichandran on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>LinkedIn</a>
+        <a class="li" href="https://www.linkedin.com/in/jenathravichandran/" target="_blank" rel="noopener" aria-label="Jenath Ravichandran on LinkedIn"><svg><use href="#i-li"/></svg>LinkedIn</a>
       </article>
     </div>
   </div>
 </section>
 
-<!-- ================= Contact ================= -->
 <section class="sec contact" id="contact" aria-labelledby="contact-title">
   <div class="wrap two">
     <div>
-      <p class="eyebrow light" data-i18n="contact.eyebrow">Contact</p>
+      <p class="eyebrow light" data-i18n="nav.contact">Contact</p>
       <h2 id="contact-title" data-i18n="contact.title">Let's talk</h2>
-      <p class="sub" data-i18n="contact.sub">Questions about Archia, interested as a lender or a pilot company, or want to know more about the project? Write to us.</p>
+      <p class="sub" data-i18n="contact.sub">Lender, pilot company or just curious? Write to us.</p>
       <p class="mail"><a href="mailto:ayush.gaidhani@gmail.com" data-email>ayush.gaidhani@gmail.com</a></p>
     </div>
     <form class="cform" id="contact-form" novalidate>
       <label><span data-i18n="contact.name">Name</span><input name="name" autocomplete="name" required></label>
       <label><span data-i18n="contact.email">Email</span><input name="email" type="email" autocomplete="email" required></label>
-      <label><span data-i18n="contact.msg">Message</span><textarea name="message" rows="5" required></textarea></label>
+      <label><span data-i18n="contact.msg">Message</span><textarea name="message" rows="4" required></textarea></label>
       <button class="btn light" type="submit" data-i18n="contact.send">Send message</button>
-      <p class="form-note" data-i18n="contact.note">Opens your email app with the message filled in.</p>
     </form>
   </div>
 </section>
 </main>
 
-<!-- ================= Footer ================= -->
 <footer class="foot">
   <div class="wrap foot-in">
     <a href="#top" class="wordmark light sm" aria-label="Archia, back to top"><svg class="arc" viewBox="0 -1300 3000 1300" aria-hidden="true"><path d="M511 -787C1093 -1421 2155 -1280 2688 -673"/></svg>Archia</a>
     <p class="copy">© 2026 Archia</p>
     <nav class="foot-links" aria-label="Footer">
       <button type="button" class="ulink" data-open="privacy" data-i18n="foot.privacy">Privacy policy</button>
-      <a class="ulink" href="#contact" data-i18n="foot.contact">Contact</a>
-      <a class="ulink" href="https://github.com/VanvikTOR03/credsort" target="_blank" rel="noopener">GitHub</a>
+      <a class="ulink" href="#contact" data-i18n="nav.contact">Contact</a>
+      <a class="ulink" href="docs.html" data-i18n="nav.docs">Documentation</a>
     </nav>
   </div>
 </footer>
 
-<!-- ================= Newsletter dialog ================= -->
 <dialog class="dlg" id="newsletter" aria-labelledby="nl-title">
   <button class="x" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   <div class="nl-art" aria-hidden="true"><svg viewBox="0 -1300 3000 1300"><path d="M511 -787C1093 -1421 2155 -1280 2688 -673"/></svg></div>
   <h2 id="nl-title" data-i18n="nl.title">Stay updated</h2>
-  <p class="dlg-sub" data-i18n="nl.sub">Archia is still in development. Leave your email and we'll tell you when the pilot opens and what's new.</p>
+  <p class="dlg-sub" data-i18n="nl.sub">We're still building. Get news when the pilot opens.</p>
   <form id="nl-form" class="nl-form" novalidate>
     <label class="sr" for="nl-email">Email</label>
     <input id="nl-email" name="email" type="email" autocomplete="email" placeholder="you@company.ch" required>
     <button class="btn primary" type="submit" data-i18n="nl.cta">Subscribe</button>
   </form>
   <p class="nl-msg" id="nl-msg" role="status"></p>
-  <p class="dlg-fine"><span data-i18n="nl.fine">Updates only, no spam. Unsubscribe any time.</span> <button type="button" class="ulink" data-open="privacy" data-i18n="foot.privacy">Privacy policy</button></p>
-  <a href="#how" class="keep" data-close data-i18n="nl.keep">Or keep reading on this page ↓</a>
+  <p class="dlg-fine"><span data-i18n="nl.fine">No spam. Unsubscribe any time.</span> <button type="button" class="ulink" data-open="privacy" data-i18n="foot.privacy">Privacy policy</button></p>
+  <a href="#how" class="keep" data-close data-i18n="nl.keep">Or keep scrolling ↓</a>
 </dialog>
 
-<!-- ================= Privacy dialog ================= -->
 <dialog class="dlg wide" id="privacy" aria-labelledby="pp-title">
   <button class="x" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-  <h2 id="pp-title" data-i18n="pp.title">Privacy policy</h2>
-  <div class="pp" data-i18n="pp.body">
-    <p><b>Who we are.</b> Archia is a student project of the FinTech Certificate Programme at the University of St. Gallen (HSG), currently in development. Contact: <a href="mailto:ayush.gaidhani@gmail.com" data-email>ayush.gaidhani@gmail.com</a>.</p>
-    <p><b>What we collect.</b> Only what you send us: your email address if you subscribe to updates, and your name, email and message if you contact us. We use it only to send you updates or to reply, and we do not sell or share it.</p>
-    <p><b>Unsubscribe and your rights.</b> You can unsubscribe at any time. Under the Swiss Federal Act on Data Protection (nFADP) you may ask us for access to, correction of or deletion of your data. Write to us at the address above.</p>
-    <p><b>Hosting.</b> This website is hosted on GitHub Pages. GitHub may log technical data such as your IP address to operate and secure the service. The background photo is loaded from Unsplash, which receives your IP address when the page loads. Fonts are served from this website.</p>
-    <p><b>No tracking.</b> We use no cookies and no analytics. Your language choice is saved only in your own browser.</p>
-    <p><b>The Archia app.</b> The app is not live. Its data protection is described in the project documentation on GitHub.</p>
-    <p class="muted">Last updated: December 2026</p>
-  </div>
+  <h2 id="pp-title" data-i18n="foot.privacy">Privacy policy</h2>
+  <div class="pp" data-i18n="pp.body"></div>
 </dialog>
 
 <script src="i18n.js"></script>
