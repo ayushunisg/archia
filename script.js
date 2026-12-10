@@ -1,11 +1,9 @@
 /* ---------------------------------------------------------------------------------------------
-   Settings. Fill these in before publishing.
-   CONTACT_EMAIL: where contact messages (and, without an endpoint, newsletter sign-ups) go.
-   NEWSLETTER_ENDPOINT: a form endpoint that accepts a POST with an "email" field
-   (for example Formspree, Buttondown or Mailchimp). Leave empty to use email instead.
+   FORM_ENDPOINT: contact messages and newsletter sign-ups are sent from the page to FormSubmit,
+   which forwards them to the team's inbox. Visitors never see the address and never leave the page.
+   After activating FormSubmit, the address can be swapped for the random alias it gives you.
    --------------------------------------------------------------------------------------------- */
-const CONTACT_EMAIL = "ayush.gaidhani@gmail.com";
-const NEWSLETTER_ENDPOINT = "";
+const FORM_ENDPOINT = "https://formsubmit.co/ajax/ayush.gaidhani@gmail.com";
 
 const ADRS = [
   ["0001", "Service-based architecture with event-driven integration, plug-in edges and a financial data pipeline", "architecture-style"],
@@ -51,13 +49,6 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const adrList = document.getElementById("adr-list");
 if (adrList) adrList.innerHTML = ADRS.map(([n, title, slug]) =>
   `<li><a href="${REPO}${n}-${slug}.md" target="_blank" rel="noopener"><span class="n">${n}</span><span>${title}</span></a></li>`).join("");
-
-/* ---------- contact email everywhere ---------- */
-function fillEmails() {
-  document.querySelectorAll("[data-email]").forEach((a) => { a.href = "mailto:" + CONTACT_EMAIL; a.textContent = CONTACT_EMAIL; });
-}
-fillEmails();
-document.addEventListener("langchange", fillEmails);
 
 /* ---------- header: solid after the hero (always solid on the docs page), menu, current section ---------- */
 const bar = document.querySelector(".bar");
@@ -122,6 +113,16 @@ document.querySelectorAll("dialog").forEach((d) => d.addEventListener("click", (
 }));
 lightbox?.querySelector("img").addEventListener("click", () => lightbox.close());
 
+async function sendForm(fields) {
+  const res = await fetch(FORM_ENDPOINT, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({ _template: "table", _captcha: "false", ...fields }),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || String(data.success) === "false") throw new Error(data.message || String(res.status));
+}
+
 const nlForm = document.getElementById("nl-form");
 const nlMsg = document.getElementById("nl-msg");
 nlForm?.addEventListener("submit", async (e) => {
@@ -132,26 +133,22 @@ nlForm?.addEventListener("submit", async (e) => {
     input.setAttribute("aria-invalid", "true"); nlMsg.className = "nl-msg err"; nlMsg.textContent = t("nl.bad"); input.focus(); return;
   }
   input.removeAttribute("aria-invalid");
-  if (!NEWSLETTER_ENDPOINT) {
-    const subject = encodeURIComponent("Archia updates: subscribe");
-    const body = encodeURIComponent("Please send Archia updates to: " + email);
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
-    nlMsg.className = "nl-msg"; nlMsg.textContent = t("nl.mail"); return;
-  }
+  const btn = nlForm.querySelector("button"); btn.disabled = true;
   try {
-    const res = await fetch(NEWSLETTER_ENDPOINT, { method: "POST", headers: { Accept: "application/json" }, body: new FormData(nlForm) });
-    if (!res.ok) throw new Error(String(res.status));
+    await sendForm({ _subject: "Archia website: newsletter sign-up", email, type: "Newsletter sign-up" });
     nlForm.reset(); nlMsg.className = "nl-msg"; nlMsg.textContent = t("nl.ok");
   } catch (err) {
     nlMsg.className = "nl-msg err"; nlMsg.textContent = t("nl.fail");
-  }
+  } finally { btn.disabled = false; }
 });
 document.getElementById("newsletter")?.addEventListener("close", () => { nlMsg.textContent = ""; nlForm.email.removeAttribute("aria-invalid"); });
 
-/* ---------- contact form: opens the visitor's email app ---------- */
+/* ---------- contact form: sent from the page, forwarded to the team by email ---------- */
 const cForm = document.getElementById("contact-form");
-cForm?.addEventListener("submit", (e) => {
+const cMsg = document.getElementById("contact-msg");
+cForm?.addEventListener("submit", async (e) => {
   e.preventDefault();
+  if (cForm._honey.value) return;
   let bad = null;
   ["name", "email", "message"].forEach((n) => {
     const f = cForm[n];
@@ -159,8 +156,13 @@ cForm?.addEventListener("submit", (e) => {
     ok ? f.removeAttribute("aria-invalid") : f.setAttribute("aria-invalid", "true");
     if (!ok && !bad) bad = f;
   });
-  if (bad) { bad.focus(); return; }
-  const subject = encodeURIComponent("Archia: message from " + cForm.name.value.trim());
-  const body = encodeURIComponent(cForm.message.value.trim() + "\n\n" + cForm.name.value.trim() + "\n" + cForm.email.value.trim());
-  window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+  if (bad) { cMsg.className = "form-msg err"; cMsg.textContent = t("c.bad"); bad.focus(); return; }
+  const btn = cForm.querySelector("button"); btn.disabled = true; cMsg.className = "form-msg"; cMsg.textContent = t("c.sending");
+  try {
+    await sendForm({ _subject: "Archia website: message from " + cForm.name.value.trim(), _replyto: cForm.email.value.trim(),
+      name: cForm.name.value.trim(), email: cForm.email.value.trim(), message: cForm.message.value.trim() });
+    cForm.reset(); cMsg.className = "form-msg ok"; cMsg.textContent = t("c.ok");
+  } catch (err) {
+    cMsg.className = "form-msg err"; cMsg.textContent = t("c.fail");
+  } finally { btn.disabled = false; }
 });
