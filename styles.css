@@ -215,6 +215,11 @@ h4 { font-size: 15px; font-weight: 700; color: var(--deep); margin-bottom: 6px; 
 @media (max-width: 440px) { .nl-form { flex-direction: column; } }
 .nl-msg { min-height: 1.4em; margin-top: 10px; font-size: 14px; color: #1F7A4D; }
 .nl-msg.err { color: #B3342C; }
+/* confirmation after a sign-up or a message */
+.dlg.done { text-align: center; }
+.done-tick { display: grid; place-items: center; width: 56px; height: 56px; margin: 0 auto 16px; border-radius: 50%; background: #E3F4EA; }
+.done-tick svg { width: 28px; height: 28px; fill: none; stroke: #1F7A4D; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.done-ok { margin-top: 22px; min-width: 120px; }
 .dlg-fine { font-size: 13px; color: var(--ink-2); }
 .dlg-fine .ulink:hover, .keep:hover { color: var(--primary); }
 .keep { display: inline-block; margin-top: 18px; font-weight: 600; font-size: 14px; }

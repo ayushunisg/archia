@@ -57,7 +57,7 @@
     "c.bad": "Bitte füllen Sie alle Felder aus und prüfen Sie die E-Mail-Adresse.",
     "c.sending": "Wird gesendet …",
     "c.ok": "Danke! Ihre Nachricht ist bei uns angekommen. Wir melden uns per E-Mail.",
-    "c.fail": "Das hat nicht geklappt. Bitte versuchen Sie es nochmals.",
+    "c.fail": "Das hat nicht geklappt. Bitte versuchen Sie es gleich nochmals.",
     "contact.name": "Name",
     "contact.email": "E-Mail",
     "contact.msg": "Nachricht",
@@ -72,7 +72,11 @@
     "nl.keep": "Oder weiterscrollen ↓",
     "nl.ok": "Danke! Wir halten Sie auf dem Laufenden.",
         "nl.bad": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
-    "nl.fail": "Das hat nicht geklappt. Bitte versuchen Sie es nochmals.",
+    "nl.fail": "Das hat nicht geklappt. Bitte versuchen Sie es gleich nochmals.",
+    "ok.nl.title": "Anmeldung erfolgreich",
+    "ok.nl.body": "Danke! Wir informieren Sie per E-Mail, sobald der Pilot startet.",
+    "ok.c.title": "Nachricht erhalten",
+    "ok.c.body": "Danke! Ihre Nachricht ist bei uns angekommen. Wir antworten per E-Mail.",
 
     /* documentation page */
     "d.back": "Zurück zur Startseite",
@@ -122,9 +126,13 @@
     "c.bad": "Please fill in every field and check the email address.",
     "c.sending": "Sending …",
     "c.ok": "Thank you! Your message reached us. We'll reply by email.",
-    "c.fail": "That didn't work. Please try again.",
+    "c.fail": "That didn't work. Please try again in a moment.",
     "nl.bad": "Please enter a valid email address.",
-    "nl.fail": "That didn't work. Please try again.",
+    "nl.fail": "That didn't work. Please try again in a moment.",
+    "ok.nl.title": "Subscription successful",
+    "ok.nl.body": "Thank you! We'll let you know by email when the pilot opens.",
+    "ok.c.title": "Message received",
+    "ok.c.body": "Thank you! Your message has reached us. We'll reply by email.",
   };
   const ATTR = { en: { menu: "Menu", close: "Close", lang: "Language" }, de: { menu: "Menü", close: "Schliessen", lang: "Sprache" } };
   /* aria-label, placeholder and alt texts: data-i18n-attr="attribute|English|German" */

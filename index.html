@@ -9,7 +9,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body class="home">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -200,14 +200,22 @@
   <a href="#how" class="keep" data-close data-i18n="nl.keep">Or keep scrolling ↓</a>
 </dialog>
 
+<dialog class="dlg done" id="done" aria-labelledby="done-title">
+  <button class="x" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <span class="done-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+  <h2 id="done-title"></h2>
+  <p class="dlg-sub" id="done-body"></p>
+  <button class="btn primary done-ok" type="button" data-close id="done-ok">OK</button>
+</dialog>
+
 <dialog class="dlg wide" id="privacy" aria-labelledby="pp-title">
   <button class="x" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   <h2 id="pp-title" data-i18n="foot.privacy">Privacy policy</h2>
   <div class="pp" data-i18n="pp.body"></div>
 </dialog>
 
-<script src="sky.js?v=7"></script>
-<script src="i18n.js?v=7"></script>
-<script src="script.js?v=7"></script>
+<script src="sky.js?v=8"></script>
+<script src="i18n.js?v=8"></script>
+<script src="script.js?v=8"></script>
 </body>
 </html>

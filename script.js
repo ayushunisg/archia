@@ -123,6 +123,16 @@ async function sendForm(fields) {
   if (!res.ok || String(data.success) === "false") throw new Error(data.message || String(res.status));
 }
 
+/* confirmation pop-up with a close cross, after a sign-up or a message */
+function confirmDone(kind) {
+  const d = document.getElementById("done");
+  if (!d) return;
+  document.getElementById("done-title").textContent = t(`ok.${kind}.title`);
+  document.getElementById("done-body").textContent = t(`ok.${kind}.body`);
+  document.querySelectorAll("dialog[open]").forEach((o) => o !== d && o.close());
+  d.showModal();
+}
+
 const nlForm = document.getElementById("nl-form");
 const nlMsg = document.getElementById("nl-msg");
 nlForm?.addEventListener("submit", async (e) => {
@@ -136,7 +146,7 @@ nlForm?.addEventListener("submit", async (e) => {
   const btn = nlForm.querySelector("button"); btn.disabled = true;
   try {
     await sendForm({ _subject: "Archia website: newsletter sign-up", email, type: "Newsletter sign-up" });
-    nlForm.reset(); nlMsg.className = "nl-msg"; nlMsg.textContent = t("nl.ok");
+    nlForm.reset(); nlMsg.textContent = ""; confirmDone("nl");
   } catch (err) {
     nlMsg.className = "nl-msg err"; nlMsg.textContent = t("nl.fail");
   } finally { btn.disabled = false; }
@@ -161,7 +171,7 @@ cForm?.addEventListener("submit", async (e) => {
   try {
     await sendForm({ _subject: "Archia website: message from " + cForm.name.value.trim(), _replyto: cForm.email.value.trim(),
       name: cForm.name.value.trim(), email: cForm.email.value.trim(), message: cForm.message.value.trim() });
-    cForm.reset(); cMsg.className = "form-msg ok"; cMsg.textContent = t("c.ok");
+    cForm.reset(); cMsg.className = "form-msg"; cMsg.textContent = ""; confirmDone("c");
   } catch (err) {
     cMsg.className = "form-msg err"; cMsg.textContent = t("c.fail");
   } finally { btn.disabled = false; }
