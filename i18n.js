@@ -4,7 +4,7 @@
   const EN_EXTRA = {
     "pp.body": `<p><b>Who we are.</b> Archia is a student project of the FinTech Certificate Programme at the University of St. Gallen (HSG), in development. You can reach us through the contact form on this website.</p>
 <p><b>What we collect.</b> Only what you send us: your email if you subscribe, and your name, email and message if you contact us. We use it only to send updates or reply. We never sell it.</p>
-<p><b>How forms are sent.</b> The contact form and newsletter sign-up are delivered to our inbox by FormSubmit (formsubmit.co), which processes the data only to forward it.</p>
+<p><b>How forms are sent.</b> The contact form and newsletter sign-up are saved through Google Forms in a Google Sheet that only our team can open.</p>
 <p><b>Your rights.</b> Unsubscribe any time. Under the Swiss Federal Act on Data Protection (nFADP) you can ask us to show, correct or delete your data.</p>
 <p><b>Hosting.</b> This website runs on GitHub Pages; GitHub may log technical data such as your IP address. The background photo loads from Unsplash, which receives your IP address. Fonts are served from this site.</p>
 <p><b>No tracking.</b> No cookies, no analytics. Your language choice is saved only in your browser.</p>
@@ -115,7 +115,7 @@
 
     "pp.body": `<p><b>Wer wir sind.</b> Archia ist ein Studierendenprojekt des FinTech Certificate Programme der Universität St. Gallen (HSG) und in Entwicklung. Sie erreichen uns über das Kontaktformular auf dieser Website.</p>
 <p><b>Was wir erheben.</b> Nur was Sie uns senden: Ihre E-Mail-Adresse, wenn Sie abonnieren, und Name, E-Mail und Nachricht, wenn Sie uns schreiben. Wir nutzen diese Angaben nur für Neuigkeiten oder Antworten und verkaufen sie nie.</p>
-<p><b>Wie Formulare gesendet werden.</b> Kontaktformular und Newsletter-Anmeldung werden über FormSubmit (formsubmit.co) in unser Postfach weitergeleitet; FormSubmit verarbeitet die Daten nur dafür.</p>
+<p><b>Wie Formulare gesendet werden.</b> Kontaktformular und Newsletter-Anmeldung werden über Google Forms in einer Google-Tabelle gespeichert, auf die nur unser Team Zugriff hat.</p>
 <p><b>Ihre Rechte.</b> Jederzeit abbestellbar. Nach dem Schweizer Datenschutzgesetz (DSG) können Sie Auskunft, Berichtigung oder Löschung verlangen.</p>
 <p><b>Hosting.</b> Diese Website läuft auf GitHub Pages; GitHub kann technische Daten wie Ihre IP-Adresse protokollieren. Das Hintergrundfoto wird von Unsplash geladen, das dabei Ihre IP-Adresse erhält. Die Schriften werden von dieser Website geladen.</p>
 <p><b>Kein Tracking.</b> Keine Cookies, keine Analyse. Ihre Sprachwahl bleibt nur in Ihrem Browser.</p>

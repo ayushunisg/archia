@@ -1,9 +1,13 @@
 /* ---------------------------------------------------------------------------------------------
-   FORM_ENDPOINT: contact messages and newsletter sign-ups are sent from the page to FormSubmit,
-   which forwards them to the team's inbox. Visitors never see the address and never leave the page.
-   After activating FormSubmit, the address can be swapped for the random alias it gives you.
+   GOOGLE_FORM: newsletter sign-ups and contact messages are sent from the page to one Google Form.
+   Its answers land in a Google Sheet in the team's Drive. Visitors never leave the page.
+   FORM_ID is the long id in the form's link (…/forms/d/e/FORM_ID/viewform); the entry numbers come from
+   the form's "Get pre-filled link". The form must accept answers without sign-in.
    --------------------------------------------------------------------------------------------- */
-const FORM_ENDPOINT = "https://formsubmit.co/ajax/ayush.gaidhani@gmail.com";
+const GOOGLE_FORM = {
+  id: "1FAIpQLSd2KVoZK4VcboPqbIbQ1XONCsjoPKbiY0gzRTYsG2qLi0O1mg",  // form "Archia website", answers in the Sheet "Archia website (Responses)"
+  type: "entry.1793760625", name: "entry.1960262469", email: "entry.186375570", message: "entry.1960625572",
+};
 
 const ADRS = [
   ["0001", "Service-based architecture with event-driven integration, plug-in edges and a financial data pipeline", "architecture-style"],
@@ -120,15 +124,15 @@ function busy(btn, on) {
   btn.disabled = on; btn.setAttribute("aria-busy", String(on));
 }
 
+/* Google answers without CORS headers, so the reply can't be read: a request that reaches Google counts as sent,
+   a network failure or a timeout as not sent. */
 async function sendForm(fields) {
-  const res = await fetch(FORM_ENDPOINT, {
-    signal: AbortSignal.timeout ? AbortSignal.timeout(60000) : undefined,
-    method: "POST",
-    headers: { "Content-Type": "application/json", Accept: "application/json" },
-    body: JSON.stringify({ _template: "table", _captcha: "false", ...fields }),
+  const body = new URLSearchParams();
+  for (const k of ["type", "name", "email", "message"]) if (fields[k]) body.append(GOOGLE_FORM[k], fields[k]);
+  await fetch(`https://docs.google.com/forms/d/e/${GOOGLE_FORM.id}/formResponse`, {
+    method: "POST", mode: "no-cors", body,
+    signal: AbortSignal.timeout ? AbortSignal.timeout(20000) : undefined,
   });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok || String(data.success) === "false") throw new Error(data.message || String(res.status));
 }
 
 /* confirmation pop-up with a close cross, after a sign-up or a message */
@@ -155,7 +159,7 @@ nlForm?.addEventListener("submit", async (e) => {
   if (btn.disabled) return;
   busy(btn, true); nlMsg.className = "nl-msg"; nlMsg.textContent = "";
   try {
-    await sendForm({ _subject: "Archia website: newsletter sign-up", email, type: "Newsletter sign-up" });
+    await sendForm({ type: "Newsletter", email });
     nlForm.reset(); nlMsg.textContent = ""; confirmDone("nl");
   } catch (err) {
     nlMsg.className = "nl-msg err"; nlMsg.textContent = t("nl.fail");
@@ -181,8 +185,7 @@ cForm?.addEventListener("submit", async (e) => {
   if (btn.disabled) return;
   busy(btn, true); cMsg.className = "form-msg"; cMsg.textContent = "";
   try {
-    await sendForm({ _subject: "Archia website: message from " + cForm.name.value.trim(), _replyto: cForm.email.value.trim(),
-      name: cForm.name.value.trim(), email: cForm.email.value.trim(), message: cForm.message.value.trim() });
+    await sendForm({ type: "Contact", name: cForm.name.value.trim(), email: cForm.email.value.trim(), message: cForm.message.value.trim() });
     cForm.reset(); cMsg.className = "form-msg"; cMsg.textContent = ""; confirmDone("c");
   } catch (err) {
     cMsg.className = "form-msg err"; cMsg.textContent = t("c.fail");
