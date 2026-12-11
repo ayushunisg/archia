@@ -113,8 +113,16 @@ document.querySelectorAll("dialog").forEach((d) => d.addEventListener("click", (
 }));
 lightbox?.querySelector("img").addEventListener("click", () => lightbox.close());
 
+/* the form service can take half a minute: the button shows a spinner meanwhile and ignores further clicks */
+function busy(btn, on) {
+  if (on) { btn.dataset.label = btn.innerHTML; btn.innerHTML = `<span class="spin" aria-hidden="true"></span>${t("c.sending")}`; }
+  else if (btn.dataset.label) { btn.innerHTML = btn.dataset.label; delete btn.dataset.label; }
+  btn.disabled = on; btn.setAttribute("aria-busy", String(on));
+}
+
 async function sendForm(fields) {
   const res = await fetch(FORM_ENDPOINT, {
+    signal: AbortSignal.timeout ? AbortSignal.timeout(60000) : undefined,
     method: "POST",
     headers: { "Content-Type": "application/json", Accept: "application/json" },
     body: JSON.stringify({ _template: "table", _captcha: "false", ...fields }),
@@ -143,13 +151,15 @@ nlForm?.addEventListener("submit", async (e) => {
     input.setAttribute("aria-invalid", "true"); nlMsg.className = "nl-msg err"; nlMsg.textContent = t("nl.bad"); input.focus(); return;
   }
   input.removeAttribute("aria-invalid");
-  const btn = nlForm.querySelector("button"); btn.disabled = true;
+  const btn = nlForm.querySelector("button");
+  if (btn.disabled) return;
+  busy(btn, true); nlMsg.className = "nl-msg"; nlMsg.textContent = "";
   try {
     await sendForm({ _subject: "Archia website: newsletter sign-up", email, type: "Newsletter sign-up" });
     nlForm.reset(); nlMsg.textContent = ""; confirmDone("nl");
   } catch (err) {
     nlMsg.className = "nl-msg err"; nlMsg.textContent = t("nl.fail");
-  } finally { btn.disabled = false; }
+  } finally { busy(btn, false); }
 });
 document.getElementById("newsletter")?.addEventListener("close", () => { nlMsg.textContent = ""; nlForm.email.removeAttribute("aria-invalid"); });
 
@@ -167,12 +177,14 @@ cForm?.addEventListener("submit", async (e) => {
     if (!ok && !bad) bad = f;
   });
   if (bad) { cMsg.className = "form-msg err"; cMsg.textContent = t("c.bad"); bad.focus(); return; }
-  const btn = cForm.querySelector("button"); btn.disabled = true; cMsg.className = "form-msg"; cMsg.textContent = t("c.sending");
+  const btn = cForm.querySelector("button");
+  if (btn.disabled) return;
+  busy(btn, true); cMsg.className = "form-msg"; cMsg.textContent = "";
   try {
     await sendForm({ _subject: "Archia website: message from " + cForm.name.value.trim(), _replyto: cForm.email.value.trim(),
       name: cForm.name.value.trim(), email: cForm.email.value.trim(), message: cForm.message.value.trim() });
     cForm.reset(); cMsg.className = "form-msg"; cMsg.textContent = ""; confirmDone("c");
   } catch (err) {
     cMsg.className = "form-msg err"; cMsg.textContent = t("c.fail");
-  } finally { btn.disabled = false; }
+  } finally { busy(btn, false); }
 });

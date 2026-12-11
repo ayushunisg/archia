@@ -403,3 +403,8 @@ svg use { pointer-events: none; }
 .nl-logo { margin-bottom: 16px; }
 .nl-mark { --wm: 34px; color: var(--primary); }
 .nl-mark .arc path { stroke-dasharray: 2600; stroke-dashoffset: 2600; animation: draw 1.2s .15s var(--ease) forwards; }
+
+/* sending: spinner in the button */
+.btn[aria-busy="true"] { cursor: progress; opacity: .9; }
+.spin { width: 16px; height: 16px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: spin .7s linear infinite; flex: none; }
+@keyframes spin { to { transform: rotate(360deg); } }
